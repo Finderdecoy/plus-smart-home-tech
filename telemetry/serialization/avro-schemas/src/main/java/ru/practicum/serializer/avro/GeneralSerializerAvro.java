@@ -1,6 +1,5 @@
-package ru.practicum.telemetry.collector.service.kafka;
+package ru.practicum.serializer.avro;
 
-import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.io.BinaryEncoder;
 import org.apache.avro.io.DatumWriter;
 import org.apache.avro.io.EncoderFactory;
@@ -11,8 +10,7 @@ import org.apache.kafka.common.serialization.Serializer;
 
 import java.io.ByteArrayOutputStream;
 
-@Slf4j
-public class GeneralSerializerKafka implements Serializer<SpecificRecordBase> {
+public class GeneralSerializerAvro implements Serializer<SpecificRecordBase> {
     private final EncoderFactory encoderFactory = EncoderFactory.get();
 
     @Override

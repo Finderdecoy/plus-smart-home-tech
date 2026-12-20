@@ -1,13 +1,15 @@
 package ru.practicum.telemetry.collector.service.hub;
 
 import org.apache.avro.specific.SpecificRecordBase;
+import org.springframework.beans.factory.annotation.Value;
 import ru.practicum.telemetry.collector.models.HubEvent;
 import ru.practicum.telemetry.collector.service.kafka.KafkaEventProducer;
-import ru.practicum.telemetry.collector.utils.KafkaTopic;
 import ru.yandex.practicum.kafka.telemetry.event.HubEventAvro;
 
 public abstract class HubBaseHandler<T extends SpecificRecordBase> implements HubHandler {
     protected final KafkaEventProducer producer;
+    @Value("${spring.kafka.topics.hubs}")
+    protected String topic;
 
     public HubBaseHandler(KafkaEventProducer producer) {
         this.producer = producer;
@@ -25,6 +27,6 @@ public abstract class HubBaseHandler<T extends SpecificRecordBase> implements Hu
                 .setPayload(payload)
                 .build();
 
-        producer.send(hubEventAvro, KafkaTopic.HUB_TOPIC);
+        producer.send(hubEventAvro, topic, data.getHubId(), data.getTimestamp().toEpochMilli());
     }
 }
